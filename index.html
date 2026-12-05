@@ -592,5 +592,25 @@ SETS.forEach((s,i)=>{const opt=document.createElement('option');opt.value=i;opt.
 makeBoard(0,300);
 updatePlayCount();
 </script>
+<script>
+(() => {
+  const home = 'https://ismailyjoe.github.io/belanjawan-2027-game/';
+  const events = new Map([['kl','kl.html'],['manjung','kampar.html'],['papar','papar.html']]);
+  let page = events.get(new URLSearchParams(location.search).get('event'));
+  if (!page && document.referrer) {
+    try {
+      const previous = new URL(document.referrer);
+      page = [...events.values()].find(file => previous.origin + previous.pathname === home + file);
+    } catch {}
+  }
+  const picker = home + 'landing.html';
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (link.href === picker) {
+      link.href = home + (page || 'landing.html');
+      link.target = '_self';
+    }
+  }
+})();
+</script>
 </body>
 </html>
